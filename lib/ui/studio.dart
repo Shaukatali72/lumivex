@@ -7,13 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../domain/editor.dart';
 import '../services/studio_api.dart';
-
-const panel = Color(0xff171a26),
-    background = Color(0xff0e1018),
-    border = Color(0xff2a3042),
-    mint = Color(0xff54e4ba),
-    violet = Color(0xffab9bff),
-    muted = Color(0xff9298ad);
+import 'studio_theme.dart';
 
 class StudioScreen extends StatefulWidget {
   const StudioScreen({super.key});
@@ -282,7 +276,7 @@ class _StudioScreenState extends State<StudioScreen> {
           icon: const Icon(Icons.ios_share_rounded, size: 17),
           label: const Text('Export'),
           style: FilledButton.styleFrom(
-            backgroundColor: mint,
+            backgroundColor: gold,
             foregroundColor: background,
             padding: EdgeInsets.symmetric(horizontal: wide ? 20 : 10),
             shape: RoundedRectangleBorder(
@@ -301,7 +295,7 @@ class _StudioScreenState extends State<StudioScreen> {
     ),
     child: Row(
       children: [
-        const Icon(Icons.circle, size: 8, color: mint),
+        const Icon(Icons.circle, size: 8, color: gold),
         const SizedBox(width: 8),
         Text(
           status ?? 'Ready · visual sample',
@@ -336,14 +330,14 @@ class _StudioScreenState extends State<StudioScreen> {
               children: [
                 Icon(
                   entry.value,
-                  color: section == entry.key ? mint : muted,
+                  color: section == entry.key ? gold : muted,
                   size: 20,
                 ),
                 Text(
                   entry.key,
                   style: TextStyle(
                     fontSize: 10,
-                    color: section == entry.key ? mint : muted,
+                    color: section == entry.key ? gold : muted,
                   ),
                 ),
               ],
@@ -400,7 +394,7 @@ class _StudioScreenState extends State<StudioScreen> {
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
       decoration: BoxDecoration(
-        color: section == label ? const Color(0xff30304b) : background,
+        color: section == label ? selected : background,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -539,7 +533,7 @@ class _StudioScreenState extends State<StudioScreen> {
       width: 34,
       height: 34,
       decoration: BoxDecoration(
-        color: const Color(0xff2c2945),
+        color: selected,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Icon(icon, color: violet, size: 17),
@@ -684,7 +678,7 @@ class _StudioScreenState extends State<StudioScreen> {
             Text(
               editor.timecode,
               style: const TextStyle(
-                color: mint,
+                color: gold,
                 fontFeatures: [FontFeature.tabularFigures()],
                 fontSize: 12,
               ),
@@ -701,7 +695,7 @@ class _StudioScreenState extends State<StudioScreen> {
               icon: Icon(
                 playing ? Icons.pause_circle_filled : Icons.play_circle_fill,
                 size: 34,
-                color: mint,
+                color: gold,
               ),
             ),
             IconButton(
@@ -806,13 +800,13 @@ class _StudioScreenState extends State<StudioScreen> {
                                               right: 3,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xff34325b),
+                                              color: selected,
                                               borderRadius:
                                                   BorderRadius.circular(5),
                                               border: Border.all(
                                                 color: editor.selected == i
                                                     ? violet
-                                                    : const Color(0xff615492),
+                                                    : border,
                                                 width: editor.selected == i
                                                     ? 2
                                                     : 1,
@@ -875,7 +869,7 @@ class _StudioScreenState extends State<StudioScreen> {
                                   bottom: 0,
                                   child: const IgnorePointer(
                                     child: ColoredBox(
-                                      color: mint,
+                                      color: gold,
                                       child: SizedBox(width: 2),
                                     ),
                                   ),
@@ -912,7 +906,7 @@ class _StudioScreenState extends State<StudioScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.all(4),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xff214d49),
+                                      color: captionTrack,
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
@@ -920,7 +914,7 @@ class _StudioScreenState extends State<StudioScreen> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        color: mint,
+                                        color: gold,
                                         fontSize: 10,
                                       ),
                                     ),
@@ -949,7 +943,7 @@ class _StudioScreenState extends State<StudioScreen> {
                             value: editor.position.clamp(0, total),
                             max: total,
                             onChanged: editor.seek,
-                            activeColor: mint,
+                            activeColor: gold,
                             inactiveColor: border,
                           ),
                         ),
@@ -1087,7 +1081,7 @@ class _StudioScreenState extends State<StudioScreen> {
                   color: background,
                   borderRadius: BorderRadius.circular(7),
                   border: Border.all(
-                    color: editor.style == style ? mint : border,
+                    color: editor.style == style ? gold : border,
                   ),
                 ),
                 child: Row(
@@ -1104,7 +1098,7 @@ class _StudioScreenState extends State<StudioScreen> {
                     ),
                     const Spacer(),
                     if (editor.style == style)
-                      const Icon(Icons.check_circle, color: mint, size: 16),
+                      const Icon(Icons.check_circle, color: gold, size: 16),
                   ],
                 ),
               ),

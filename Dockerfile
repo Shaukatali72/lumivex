@@ -4,8 +4,8 @@ WORKDIR /app
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app.py .
-RUN useradd --create-home cutline && mkdir /data && chown cutline:cutline /data
-USER cutline
-ENV CUTLINE_DATA=/data
+RUN useradd --create-home lumivex && mkdir /data && chown lumivex:lumivex /data
+USER lumivex
+ENV LUMIVEX_DATA=/data
 EXPOSE 8765
 CMD ["uvicorn","app:app","--host","0.0.0.0","--port","8765"]

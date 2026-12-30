@@ -11,11 +11,11 @@ class StudioApi {
     : baseUrl =
           (baseUrl ??
                   const String.fromEnvironment(
-                    'CUTLINE_API_URL',
+                    'LUMIVEX_API_URL',
                     defaultValue: 'http://127.0.0.1:8765',
                   ))
               .replaceFirst(RegExp(r'/$'), ''),
-      token = token ?? const String.fromEnvironment('CUTLINE_API_TOKEN');
+      token = token ?? const String.fromEnvironment('LUMIVEX_API_TOKEN');
   final String baseUrl, token;
   Map<String, String> get headers => {
     'Content-Type': 'application/json',

@@ -19,7 +19,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, model_validator
 
-ROOT = Path(os.getenv("CUTLINE_DATA", "./data")).resolve()
+ROOT = Path(os.getenv("LUMIVEX_DATA", "./data")).resolve()
 MAX_BYTES = 100 * 1024 * 1024
 MAX_DURATION = 180
 ID = re.compile(r"^[a-f0-9]{32}$")
@@ -40,7 +40,7 @@ app = FastAPI(title="Lumivex", version="0.1.0")
 
 @app.middleware("http")
 async def authorize(request: Request, call_next):
-    token = os.getenv("CUTLINE_API_TOKEN")
+    token = os.getenv("LUMIVEX_API_TOKEN")
     if token and request.url.path != "/health":
         if not hmac.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}"):
             return Response(status_code=401)
@@ -272,7 +272,7 @@ def transcribe(timeline: Transcription):
             end = min(duration, start + 5)
             audio = directory / "chunk.wav"
             ffmpeg(["-ss", str(start), "-i", str(path), "-t", str(end-start), "-vn", "-ar", "16000", "-ac", "1", str(audio)])
-            body = {"model": os.getenv("CUTLINE_TRANSCRIBE_MODEL", "gpt-transcribe"), "response_format": "json"}
+            body = {"model": os.getenv("LUMIVEX_TRANSCRIBE_MODEL", "gpt-transcribe"), "response_format": "json"}
             if timeline.language != "Auto detect":
                 body["prompt"] = PROMPTS.get(timeline.language, f"Transcribe in the original spoken language, with {timeline.language} as a language hint; do not translate.")
             with audio.open("rb") as handle:
@@ -290,7 +290,7 @@ def generate(request: Generate):
         if request.kind == "image":
             result = provider_json(client.post("https://api.openai.com/v1/images/generations",
                  headers={"Authorization": f"Bearer {key}"},
-                 json={"model": os.getenv("CUTLINE_IMAGE_MODEL", "gpt-image-1"), "prompt": request.prompt, "size":"1536x1024"}))
+                 json={"model": os.getenv("LUMIVEX_IMAGE_MODEL", "gpt-image-1"), "prompt": request.prompt, "size":"1536x1024"}))
             try:
                 data = base64.b64decode(result["data"][0]["b64_json"], validate=True)
             except (KeyError, IndexError, ValueError) as exc:
@@ -298,7 +298,7 @@ def generate(request: Generate):
             return store_asset("AI image.png", data)
         result = provider_json(client.post("https://generativelanguage.googleapis.com/v1beta/interactions",
             headers={"x-goog-api-key": key}, json={
-                "model": os.getenv("CUTLINE_VIDEO_MODEL", "gemini-omni-1.2-flash"),
+                "model": os.getenv("LUMIVEX_VIDEO_MODEL", "gemini-omni-1.2-flash"),
                 "input": [{"type":"text","text":request.prompt + " Create original footage; no soundtrack, music or recognizable copyrighted material."}],
                 "response_format":{"type":"video","duration":"6s","resolution":"720p","aspect_ratio":"16:9"},
             }))

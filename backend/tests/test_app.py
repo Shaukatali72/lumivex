@@ -23,7 +23,7 @@ def test_validation_and_unicode_srt():
 
 
 def test_health_auth_and_missing_keys(monkeypatch):
-    monkeypatch.setenv("CUTLINE_API_TOKEN", "demo-token")
+    monkeypatch.setenv("LUMIVEX_API_TOKEN", "demo-token")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     client = TestClient(service.app)
@@ -38,7 +38,7 @@ def test_health_auth_and_missing_keys(monkeypatch):
 @pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="FFmpeg/FFprobe unavailable")
 def test_import_render_caption_export(tmp_path, monkeypatch):
     monkeypatch.setattr(service, "ROOT", tmp_path / "data")
-    monkeypatch.delenv("CUTLINE_API_TOKEN", raising=False)
+    monkeypatch.delenv("LUMIVEX_API_TOKEN", raising=False)
     client = TestClient(service.app)
     sample = Path(__file__).resolve().parents[2] / "assets" / "sample.jpg"
     response = client.post("/assets", content=sample.read_bytes(), headers={"X-Filename": "sample.jpg"})

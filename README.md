@@ -1,18 +1,31 @@
-# Lumivex
+<div align="center">
+  <h1><img src="assets/lumivex-icon.png" alt="" width="64" align="middle"> Lumivex</h1>
+  <h3>AI-assisted video editing for mobile and desktop</h3>
+  <p>Edit footage, generate media, and build multilingual captions in one creative workspace.</p>
+  <p><strong>Android · iOS · Windows · macOS</strong></p>
+  <p>
+    <a href="#actual-flutter-ui">Screenshots</a> ·
+    <a href="#features-and-status">Features</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#getting-started">Getting started</a>
+  </p>
+</div>
 
-<p align="center"><img src="assets/lumivex-icon.png" width="140" alt="Lumivex brand icon"></p>
+<img src="docs/screenshots/desktop-editor.jpg" width="100%" alt="Lumivex desktop timeline, preview and inspector in the signature indigo and gold theme">
 
-**An original AI-assisted video editing workspace for mobile and desktop.** One Flutter application targets Android, iOS, Windows and macOS, with a shared timeline, inspector, media library and AI Studio. Desktop uses a three-pane workspace; mobile rearranges the same tools into touch-friendly panels.
+> **Development preview · v0.1** — An original Flutter video editing foundation, not a production replacement for a professional NLE.
 
-> Version 0.1 — development foundation, not a production replacement for professional NLE software. The included sample is an original generated still with manually authored example captions.
+## Create, edit, caption
 
-**Brand identity:** Lumivex uses a glossy lavender-glass icon with a golden playback symbol and editing timeline, a distinct companion design to TraceBolt.
+| Timeline editor | AI Studio | Caption workspace |
+| :--- | :--- | :--- |
+| Trim, split, reorder and export clips through FFmpeg. | Request image or video generation from configured providers. | Edit timed captions and request multilingual transcripts, including Hinglish and Gunglish. |
+
+One responsive Flutter application shares the TraceBolt signature palette: deep indigo (`#1E1D3A`), purple panels (`#29274B`), lavender (`#BCB2FF`), and gold (`#FFD600`). The approved glass icon unifies the brand across every supported platform.
 
 ## Actual Flutter UI
 
 ### Windows / macOS workspace
-
-<img src="docs/screenshots/desktop-editor.jpg" width="100%" alt="Lumivex desktop editor with preview, timeline, library and inspector">
 
 | Captions | AI Studio |
 | --- | --- |
@@ -51,6 +64,7 @@ lib/
   domain/editor.dart       Immutable assets, clips, captions and editing state
   services/studio_api.dart HTTP API client
   ui/studio.dart           Adaptive editor workspace
+  ui/studio_theme.dart     Shared TraceBolt signature palette
   main.dart               Application entry point
 backend/
   app.py                  FastAPI, media validation, FFmpeg, AI integrations
@@ -62,7 +76,12 @@ docs/screenshots/         Actual Flutter UI captures
 
 ## Getting started
 
-Requires Flutter 3.47.8 / Dart 3.13.7, Python 3.13, FFmpeg with libx264, AAC and libass subtitles, and suitable platform SDKs. Install Noto fonts for multilingual subtitle rendering. Clone this repository; run the Python service in one terminal and Flutter in another.
+Requires Flutter 3.47.8 / Dart 3.13.7, Python 3.13, FFmpeg with libx264, AAC and libass subtitles, and suitable platform SDKs. Install Noto fonts for multilingual subtitle rendering. Clone the repository, then run the Python service in one terminal and Flutter in another.
+
+```bash
+git clone https://github.com/Shaukatali72/lumivex.git
+cd lumivex
+```
 
 ```bash
 python -m venv .venv
@@ -75,13 +94,13 @@ python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 flutter pub get
 flutter run -d macos
 # On Windows: flutter run -d windows
-# Android emulator: use --dart-define=CUTLINE_API_URL=http://10.0.2.2:8765
+# Android emulator: use --dart-define=LUMIVEX_API_URL=http://10.0.2.2:8765
 # iOS / physical devices: use a reachable backend URL, preferably HTTPS.
 ```
 
 For Android emulator HTTP development use a debug-only network security configuration; release builds should use HTTPS. Native platform compilation needs Xcode on macOS and Visual Studio C++ desktop tools on Windows. iOS signing and app distribution are separate steps.
 
-You can also build the backend container using `docker build -t lumivex-backend .` and run it locally with `docker run --rm -p 127.0.0.1:8765:8765 -v cutline-data:/data lumivex-backend`.
+You can also build the backend container using `docker build -t lumivex-backend .` and run it locally with `docker run --rm -p 127.0.0.1:8765:8765 -v lumivex-data:/data lumivex-backend`.
 
 ### AI provider configuration
 
@@ -91,13 +110,13 @@ Set secrets **only on the backend** (not in Flutter, screenshots, source or Git 
 | --- | --- |
 | `OPENAI_API_KEY` | Image and transcription access |
 | `GEMINI_API_KEY` | Optional video generation access |
-| `CUTLINE_TRANSCRIBE_MODEL` | Default gpt-transcribe |
-| `CUTLINE_IMAGE_MODEL` | Default gpt-image-1 |
-| `CUTLINE_VIDEO_MODEL` | Default gemini-omni-1.2-flash; confirm currently supported model and provider response |
-| `CUTLINE_API_TOKEN` | Optional shared token for trusted development use |
-| `CUTLINE_DATA` | Backend media storage directory |
+| `LUMIVEX_TRANSCRIBE_MODEL` | Default gpt-transcribe |
+| `LUMIVEX_IMAGE_MODEL` | Default gpt-image-1 |
+| `LUMIVEX_VIDEO_MODEL` | Default gemini-omni-1.2-flash; confirm currently supported model and provider response |
+| `LUMIVEX_API_TOKEN` | Optional shared token for trusted development use |
+| `LUMIVEX_DATA` | Backend media storage directory |
 
-Existing mobile bundle identifiers and `CUTLINE_*` configuration keys are retained for backward compatibility with the original development setup.
+The Android, iOS and macOS package identifier is `com.shaukatali.lumivex`. Use the new `LUMIVEX_*` variables for backend and Flutter development settings.
 
 Both provider routes require account/model access and may incur usage charges. No provider keys are bundled, and live API calls have not been exercised. Audio is sent to OpenAI only upon transcription; prompts are sent to the selected generation provider only when requested. Use only content you have permission to process. Language quality depends on available models and audio conditions; review captions before exporting.
 

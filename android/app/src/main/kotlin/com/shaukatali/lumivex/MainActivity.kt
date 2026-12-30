@@ -1,4 +1,4 @@
-package com.shaukatali.cutline_studio
+package com.shaukatali.lumivex
 
 import io.flutter.embedding.android.FlutterActivity
 
