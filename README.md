@@ -1,14 +1,18 @@
-# Cutline Studio
+# Lumivex
+
+<p align="center"><img src="assets/lumivex-icon.png" width="140" alt="Lumivex brand icon"></p>
 
 **An original AI-assisted video editing workspace for mobile and desktop.** One Flutter application targets Android, iOS, Windows and macOS, with a shared timeline, inspector, media library and AI Studio. Desktop uses a three-pane workspace; mobile rearranges the same tools into touch-friendly panels.
 
 > Version 0.1 — development foundation, not a production replacement for professional NLE software. The included sample is an original generated still with manually authored example captions.
 
+**Brand identity:** Lumivex uses a glossy lavender-glass icon with a golden playback symbol and editing timeline, a distinct companion design to TraceBolt.
+
 ## Actual Flutter UI
 
 ### Windows / macOS workspace
 
-<img src="docs/screenshots/desktop-editor.jpg" width="100%" alt="Cutline desktop editor with preview, timeline, library and inspector">
+<img src="docs/screenshots/desktop-editor.jpg" width="100%" alt="Lumivex desktop editor with preview, timeline, library and inspector">
 
 | Captions | AI Studio |
 | --- | --- |
@@ -77,7 +81,7 @@ flutter run -d macos
 
 For Android emulator HTTP development use a debug-only network security configuration; release builds should use HTTPS. Native platform compilation needs Xcode on macOS and Visual Studio C++ desktop tools on Windows. iOS signing and app distribution are separate steps.
 
-You can also build the backend container using `docker build -t cutline-backend .` and run it locally with `docker run --rm -p 127.0.0.1:8765:8765 -v cutline-data:/data cutline-backend`.
+You can also build the backend container using `docker build -t lumivex-backend .` and run it locally with `docker run --rm -p 127.0.0.1:8765:8765 -v cutline-data:/data lumivex-backend`.
 
 ### AI provider configuration
 
@@ -93,11 +97,13 @@ Set secrets **only on the backend** (not in Flutter, screenshots, source or Git 
 | `CUTLINE_API_TOKEN` | Optional shared token for trusted development use |
 | `CUTLINE_DATA` | Backend media storage directory |
 
+Existing mobile bundle identifiers and `CUTLINE_*` configuration keys are retained for backward compatibility with the original development setup.
+
 Both provider routes require account/model access and may incur usage charges. No provider keys are bundled, and live API calls have not been exercised. Audio is sent to OpenAI only upon transcription; prompts are sent to the selected generation provider only when requested. Use only content you have permission to process. Language quality depends on available models and audio conditions; review captions before exporting.
 
 ### Editing workflow
 
-1. Open Cutline Studio and explore the sample layout.
+1. Open Lumivex and explore the sample layout.
 2. Select New project, then Import media to add your own assets.
 3. Select a clip and trim, split or reorder. Set volume and aspect ratio.
 4. Open Captions, add/edit captions or request a transcript. Choose style in Inspector (Edit on mobile).

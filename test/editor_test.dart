@@ -1,4 +1,4 @@
-import 'package:cutline_studio/domain/editor.dart';
+import 'package:lumivex/domain/editor.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

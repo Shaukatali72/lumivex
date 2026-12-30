@@ -47,7 +47,7 @@ def test_import_render_caption_export(tmp_path, monkeypatch):
     assert client.get(f"/assets/{asset['id']}/frame").status_code == 200
     response = client.post("/render", json={
         "clips": [{"asset_id":asset["id"],"start":0,"end":1}, {"asset_id":asset["id"],"start":1,"end":2}],
-        "captions":[{"start":0,"end":1,"text":"Hello Cutline"}], "style":"studio","ratio":"16:9"
+        "captions":[{"start":0,"end":1,"text":"Hello Lumivex"}], "style":"studio","ratio":"16:9"
     })
     assert response.status_code == 200, response.text
     download = client.get(f"/renders/{response.json()['id']}")

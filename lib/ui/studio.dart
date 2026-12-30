@@ -140,7 +140,7 @@ class _StudioScreenState extends State<StudioScreen> {
     final data = await api.export(editor);
     final path = await FilePicker.platform.saveFile(
       dialogTitle: 'Save MP4',
-      fileName: 'cutline-export.mp4',
+      fileName: 'lumivex-export.mp4',
       type: FileType.custom,
       allowedExtensions: ['mp4'],
       bytes: data,
@@ -228,17 +228,14 @@ class _StudioScreenState extends State<StudioScreen> {
     ),
     child: Row(
       children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: violet,
-            borderRadius: BorderRadius.circular(11),
-          ),
-          child: const Icon(
-            Icons.movie_creation_outlined,
-            color: background,
-            size: 23,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: Image.asset(
+            'assets/lumivex-icon.png',
+            width: 36,
+            height: 36,
+            fit: BoxFit.cover,
+            semanticLabel: 'Lumivex logo',
           ),
         ),
         const SizedBox(width: 6),
@@ -247,15 +244,15 @@ class _StudioScreenState extends State<StudioScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'CUTLINE',
+              'LUMIVEX',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 14,
                 fontWeight: FontWeight.w900,
-                letterSpacing: 1.5,
+                letterSpacing: 1.2,
               ),
             ),
             Text(
-              'S T U D I O',
+              'AI STUDIO',
               style: TextStyle(fontSize: 9, color: muted, letterSpacing: 1),
             ),
           ],

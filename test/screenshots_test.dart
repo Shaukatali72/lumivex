@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:cutline_studio/main.dart';
+import 'package:lumivex/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -40,12 +40,16 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final key = GlobalKey();
       await tester.pumpWidget(
-        RepaintBoundary(key: key, child: const CutlineApp()),
+        RepaintBoundary(key: key, child: const LumivexApp()),
       );
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
         await precacheImage(
           const AssetImage("assets/sample.jpg"),
+          tester.element(find.byType(Scaffold)),
+        );
+        await precacheImage(
+          const AssetImage("assets/lumivex-icon.png"),
           tester.element(find.byType(Scaffold)),
         );
       });

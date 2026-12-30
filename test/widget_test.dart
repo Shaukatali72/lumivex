@@ -1,4 +1,4 @@
-import 'package:cutline_studio/main.dart';
+import 'package:lumivex/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,7 +9,7 @@ void main() {
       tester.view.physicalSize = size;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(const CutlineApp());
+      await tester.pumpWidget(const LumivexApp());
       await tester.pumpAndSettle();
       expect(find.text('Timeline'), findsOneWidget);
       expect(find.text('Export'), findsOneWidget);

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'ui/studio.dart';
 
-void main() => runApp(const CutlineApp());
+void main() => runApp(const LumivexApp());
 
-class CutlineApp extends StatelessWidget {
-  const CutlineApp({super.key});
+class LumivexApp extends StatelessWidget {
+  const LumivexApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Cutline Studio',
+    title: 'Lumivex',
     debugShowCheckedModeBanner: false,
     theme: ThemeData.dark(useMaterial3: true).copyWith(
       scaffoldBackgroundColor: const Color(0xff0e1018),

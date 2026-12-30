@@ -1,4 +1,4 @@
-"""Cutline rendering service. Intended for trusted, single-user local deployment."""
+"""Lumivex rendering service. Intended for trusted, single-user local deployment."""
 from __future__ import annotations
 
 import base64
@@ -35,7 +35,7 @@ PROMPTS = {
     "Hinglish": "Transcribe the exact Hindi-English code-switched speech in Roman script; retain English words. Do not translate.",
     "Gunglish": "Transcribe the exact Gujarati-English code-switched speech in Roman script; retain English words. Do not translate.",
 }
-app = FastAPI(title="Cutline Studio", version="0.1.0")
+app = FastAPI(title="Lumivex", version="0.1.0")
 
 
 @app.middleware("http")
@@ -240,7 +240,7 @@ def download(render_id: str):
     path = ROOT / "renders" / f"{render_id}.mp4"
     if not ID.fullmatch(render_id) or not path.is_file():
         raise HTTPException(404, "Unknown render")
-    return FileResponse(path, media_type="video/mp4", filename="cutline.mp4")
+    return FileResponse(path, media_type="video/mp4", filename="lumivex.mp4")
 
 
 def provider_key(name: str) -> str:

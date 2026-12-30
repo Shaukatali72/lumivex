@@ -1,5 +1,5 @@
-name: cutline_studio
-description: Cross-platform AI-assisted video editing workspace.
+name: lumivex
+description: Lumivex — cross-platform AI-assisted video editing workspace.
 publish_to: none
 version: 0.1.0+1
 environment:
@@ -17,3 +17,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/sample.jpg
+    - assets/lumivex-icon.png
